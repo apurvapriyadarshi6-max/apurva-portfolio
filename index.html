@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apurva | Elite Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b,#0f172a);
+color:white;
+overflow-x:hidden;
+}
+
+/* LOADER */
+#loader{
+position:fixed;
+width:100%;
+height:100vh;
+background:#0f172a;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+flex-direction:column;
+}
+.loader-text{
+font-size:28px;
+letter-spacing:3px;
+animation:pulse 1.5s infinite;
+color:#38bdf8;
+}
+@keyframes pulse{
+0%{opacity:0.3}
+50%{opacity:1}
+100%{opacity:0.3}
+}
+
+/* NAV */
+nav{
+position:fixed;
+width:100%;
+padding:20px 80px;
+display:flex;
+justify-content:space-between;
+background:rgba(15,23,42,0.85);
+backdrop-filter:blur(12px);
+z-index:1000;
+box-shadow:0 0 20px rgba(56,189,248,0.2);
+}
+nav h1{
+color:#38bdf8;
+}
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+nav a{
+text-decoration:none;
+color:white;
+transition:0.3s;
+}
+nav a:hover{
+color:#38bdf8;
+}
+
+/* HERO */
+#hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 120px;
+}
+.hero-text{
+width:50%;
+}
+.hero-text h1{
+font-size:60px;
+color:#38bdf8;
+text-shadow:0 0 25px rgba(56,189,248,0.7);
+}
+.hero-text p{
+margin-top:20px;
+font-size:18px;
+line-height:1.8;
+color:#cbd5e1;
+}
+.hero-img img{
+width:320px;
+border-radius:20px;
+box-shadow:0 0 40px rgba(56,189,248,0.6);
+}
+
+/* SECTIONS */
+section{
+padding:120px 120px;
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+}
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+.section-title{
+text-align:center;
+font-size:42px;
+margin-bottom:60px;
+color:#38bdf8;
+text-shadow:0 0 20px rgba(56,189,248,0.6);
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:40px;
+}
+.box{
+padding:30px;
+border-radius:20px;
+background:rgba(30,41,59,0.7);
+border:1px solid rgba(56,189,248,0.3);
+transition:0.4s;
+box-shadow:0 0 25px rgba(56,189,248,0.15);
+}
+.box:hover{
+box-shadow:0 0 40px rgba(56,189,248,0.6);
+transform:translateY(-8px);
+}
+
+/* SKILLS */
+.skill{
+margin-bottom:30px;
+}
+.skill h4{
+margin-bottom:10px;
+}
+.progress{
+height:10px;
+background:#334155;
+border-radius:10px;
+overflow:hidden;
+}
+.bar{
+height:10px;
+width:0;
+background:linear-gradient(90deg,#38bdf8,#0ea5e9);
+transition:2s;
+box-shadow:0 0 15px #38bdf8;
+}
+
+/* CONTACT */
+#contact form{
+max-width:500px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+input,textarea{
+padding:12px;
+border:none;
+border-radius:10px;
+background:#1e293b;
+color:white;
+border:1px solid rgba(56,189,248,0.3);
+}
+button{
+padding:12px;
+border:none;
+border-radius:10px;
+background:#38bdf8;
+color:#0f172a;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 20px rgba(56,189,248,0.6);
+}
+button:hover{
+background:#0ea5e9;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+#hero{
+flex-direction:column;
+text-align:center;
+}
+.hero-text,.hero-img{
+width:100%;
+}
+.hero-img{
+margin-top:40px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+<div class="loader-text">Loading Portfolio...</div>
+</div>
+
+<nav>
+<h1>Apurva</h1>
+<ul>
+<li><a href="#hero">Home</a></li>
+<li><a href="#expertise">Expertise</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section id="hero">
+<div class="hero-text">
+<h1><span id="typing"></span></h1>
+<p>
+Digital Marketing | Performance Marketing | Mechanical Engineering
+</p>
+</div>
+<div class="hero-img">
+<img src="Apurva.jpeg">
+</div>
+</section>
+
+<section id="expertise">
+<h2 class="section-title">Core Professional Expertise</h2>
+<div class="grid">
+
+<div class="box">
+<h3>Digital Marketing Specialist</h3>
+<p>Strategic SEO planning, audience segmentation, conversion optimization, brand positioning and performance tracking through data-driven decision frameworks.</p>
+</div>
+
+<div class="box">
+<h3>Performance Marketing Strategist</h3>
+<p>Advanced paid advertising execution across digital platforms focused on measurable ROI, structured campaign scaling and analytical budget optimization.</p>
+</div>
+
+<div class="box">
+<h3>Startup Analyst & Strategy Architect</h3>
+<p>Market analysis, business model structuring, acquisition system design and scalable growth roadmap development for early and expansion stage ventures.</p>
+</div>
+
+<div class="box">
+<h3>Growth Consultant</h3>
+<p>Structured growth frameworks integrating funnel engineering, retention strategy and revenue optimization for sustainable long-term business expansion.</p>
+</div>
+
+<div class="box">
+<h3>Mechanical Design Engineer</h3>
+<p>Precision CAD modeling, structural analysis, manufacturing planning and engineering optimization aligned with efficiency and performance standards.</p>
+</div>
+
+</div>
+</section>
+
+<section id="skills">
+<h2 class="section-title">Professional Skills</h2>
+
+<div class="skill">
+<h4>Marketing Strategy & Analytics</h4>
+<div class="progress"><div class="bar" data-width="90%"></div></div>
+</div>
+
+<div class="skill">
+<h4>Paid Media & ROI Optimization</h4>
+<div class="progress"><div class="bar" data-width="85%"></div></div>
+</div>
+
+<div class="skill">
+<h4>Business Growth Planning</h4>
+<div class="progress"><div class="bar" data-width="88%"></div></div>
+</div>
+
+<div class="skill">
+<h4>Engineering Design & CAD</h4>
+<div class="progress"><div class="bar" data-width="92%"></div></div>
+</div>
+
+</section>
+
+<section id="projects">
+<h2 class="section-title">Projects</h2>
+<div class="grid">
+<div class="box">
+<h3>Performance Marketing Dashboard</h3>
+<p>Analytics-integrated campaign performance system enhancing scalability and conversion optimization.</p>
+</div>
+<div class="box">
+<h3>Startup Growth Framework</h3>
+<p>Comprehensive acquisition and retention architecture improving structured revenue growth.</p>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="section-title">Contact Me</h2>
+<form>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="4" placeholder="Message"></textarea>
+<button>Send Message</button>
+</form>
+</section>
+
+<script>
+window.addEventListener("load",()=>{
+document.getElementById("loader").style.display="none";
+});
+
+const text="Hello, I'm Apurva";
+let i=0;
+function typing(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,80);
+}
+}
+typing();
+
+const sections=document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+if(sec.getBoundingClientRect().top < window.innerHeight-100){
+sec.classList.add("show");
+}
+});
+});
+
+const bars=document.querySelectorAll(".bar");
+window.addEventListener("scroll",()=>{
+bars.forEach(bar=>{
+if(bar.getBoundingClientRect().top < window.innerHeight){
+bar.style.width=bar.dataset.width;
+}
+});
+});
+</script>
+
+</body>
+</html>
